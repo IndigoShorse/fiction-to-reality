@@ -1,27 +1,13 @@
 <script setup lang="ts">
 
-import article from '../../content/dvoe-menya.md?raw';
+import { getArticleBySlug } from '../../data/lib/repository';
+import { markdownToHtml } from '../../data/lib/markdown';
 
-function escapeHtml(value: string) {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-function inlineMarkdown(value: string) {
-  return escapeHtml(value)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\(([^\s)]+)\)/g, '<a href="$2">$1</a>');
-}
-
-const blocks = article.trim().split(/\r?\n\s*\r?\n/);
-const title = blocks.shift()?.replace(/^#\s+/, '') ?? 'Двое меня';
+const article = await getArticleBySlug('dvoe-menya');
+if (!article) throw createError({ statusCode: 404, statusMessage: 'Article not found' });
+const title = article.title;
 const base = useRuntimeConfig().app.baseURL.endsWith('/') ? useRuntimeConfig().app.baseURL : `${useRuntimeConfig().app.baseURL}/`;
-const content = blocks.map((block) => {
-  if (block.startsWith('## ')) return `<h2>${inlineMarkdown(block.slice(3))}</h2>`;
-  if (block.startsWith('### ')) return `<h3>${inlineMarkdown(block.slice(4))}</h3>`;
-  if (block.startsWith('> ')) return `<blockquote>${inlineMarkdown(block.slice(2))}</blockquote>`;
-  return `<p>${inlineMarkdown(block)}</p>`;
-}).join('\n');
+const content = markdownToHtml(article.markdown);
 
 useHead({ title: `${title} — Библиотека`, htmlAttrs: { lang: "ru" } });
 </script>

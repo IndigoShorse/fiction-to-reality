@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { listArticles } from '../../data/lib/repository';
+
+const articles = await listArticles();
 const base = useRuntimeConfig().app.baseURL;
 useHead({ title: 'Библиотека — Gap Research Lab', htmlAttrs: { lang: 'ru' } });
 </script>
@@ -10,7 +13,7 @@ useHead({ title: 'Библиотека — Gap Research Lab', htmlAttrs: { lang:
 </nav>
 <h1>Библиотека</h1>
 <p class="lead">Тексты и материалы проекта.</p>
-<a class="article" :href="`${base}lib/dvoe-menya/`"><h2>Двое меня</h2><p>Рассказ о копии сознания, одиночестве и возвращении с Луны.</p></a>
+<a v-for="article in articles" :key="article.slug" class="article" :href="`${base}lib/${article.slug}/`"><h2>{{ article.title }}</h2><p>{{ article.description }}</p></a>
 </main>
 </template>
 <style>
