@@ -1,8 +1,7 @@
 export interface LabAuth {
-  email: string
-  name: string
-  registered?: boolean
-  guest?: boolean
+  id: string
+  username: string
+  role: 'user' | 'admin'
 }
 
 export interface LabSection {

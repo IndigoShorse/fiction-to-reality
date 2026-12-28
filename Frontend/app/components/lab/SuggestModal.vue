@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { LabAuth, LabSuggestion, SuggestionPosition, SuggestionTarget, SuggestionType } from '../../types/lab'
 const props = defineProps<{ target: SuggestionTarget; auth: LabAuth | null }>()
-const emit = defineEmits(['close', 'login', 'guest'])
+defineEmits(['close', 'login'])
 const type = ref<SuggestionType>(props.target.position ? 'new-thesis' : 'fix')
 const position = ref<SuggestionPosition>(props.target.position || 'top')
 const text = ref('')
@@ -25,7 +25,6 @@ function save() {
   text.value = ''
 }
 
-function guest() { emit('guest'); authRequired.value = false }
 </script>
 
 <template>
@@ -53,7 +52,6 @@ function guest() { emit('guest'); authRequired.value = false }
         <div v-if="authRequired" class="auth-required show">
           Чтобы предложить, нужно войти.
           <button @click="$emit('login')">Войти</button>
-          <button style="background:var(--ink-soft)" @click="guest">Гость</button>
         </div>
       </div>
     </div>

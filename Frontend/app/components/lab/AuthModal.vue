@@ -1,35 +1,33 @@
 <script setup lang="ts">
 import type { LabAuth } from '../../types/lab'
-defineProps<{ auth: LabAuth | null }>()
-const emit = defineEmits<{ close: []; login: [auth: LabAuth]; logout: [] }>()
-const email = ref('')
-const name = ref('')
-function login(registered = false) {
-  const address = email.value.trim()
-  if (!address) { window.alert('Введите email'); return }
-  emit('login', { email: address, name: name.value.trim() || address, ...(registered ? { registered: true } : {}) })
+defineProps<{ auth: LabAuth | null; pending: boolean; error: string }>()
+const emit = defineEmits<{ close: []; login: [username: string, password: string]; logout: [] }>()
+const username = ref('')
+const password = ref('')
+function login() {
+  if (!username.value.trim() || !password.value) return
+  emit('login', username.value.trim(), password.value)
 }
 </script>
 
 <template>
   <LabModal class="auth-dialog" @close="$emit('close')">
     <div class="auth-modal">
-      <h3>Вход</h3>
-      <span class="modal-ref">заглушка · без бэкенда · данные в localStorage</span>
-      <div class="modal-body">
-        <label for="auth-email">Email</label>
-        <input id="auth-email" v-model="email" type="email" placeholder="you@example.com" autocomplete="off">
-        <label for="auth-name">Имя (для отображения)</label>
-        <input id="auth-name" v-model="name" type="text" placeholder="Как к вам обращаться" autocomplete="off">
+      <h3>{{ auth ? 'Профиль' : 'Вход' }}</h3>
+      <form class="modal-body" @submit.prevent="login">
+        <template v-if="!auth">
+          <label for="auth-username">Логин</label>
+          <input id="auth-username" v-model="username" type="text" autocomplete="username" required>
+          <label for="auth-password">Пароль</label>
+          <input id="auth-password" v-model="password" type="password" autocomplete="current-password" required>
+        </template>
+        <p v-else>{{ auth.username }}</p>
+        <p v-if="error" class="auth-error" role="alert">{{ error }}</p>
         <div class="auth-actions">
-          <template v-if="!auth">
-            <button class="primary" @click="login()">Войти</button>
-            <button @click="login(true)">Зарегистрироваться</button>
-            <button @click="$emit('login', { email: '', name: 'гость', guest: true })">Войти гостем</button>
-          </template>
-          <button v-else @click="$emit('logout')">Выйти</button>
+          <button v-if="!auth" class="primary" type="submit" :disabled="pending">{{ pending ? 'Вход…' : 'Войти' }}</button>
+          <button v-else type="button" :disabled="pending" @click="$emit('logout')">{{ pending ? 'Выход…' : 'Выйти' }}</button>
         </div>
-      </div>
+      </form>
     </div>
   </LabModal>
 </template>

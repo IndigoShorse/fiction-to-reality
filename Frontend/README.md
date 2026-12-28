@@ -7,6 +7,19 @@ npm ci
 npm run dev
 ```
 
+Для локального входа запустите API из каталога `Backend` в отдельном терминале:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+New-Item -ItemType Directory -Force data
+.\.venv\Scripts\alembic.exe upgrade head
+.\.venv\Scripts\python.exe -m app.commands.create_admin
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Перед запуском скопируйте `Backend/.env.example` в `Backend/.env`, задайте случайный `JWT_SECRET_KEY`, `ADMIN_USERNAME` и `ADMIN_PASSWORD`. Команду создания администратора достаточно выполнить один раз. Учётные данные не хранятся во фронтенде. Dev-сервер Nuxt проксирует `/api` на `127.0.0.1:8000`; открывайте сайт через `http://127.0.0.1:3000`. Для локального HTTP используется `AUTH_COOKIE_SECURE=false`; production требует HTTPS и `true`.
+
 При необходимости скопируйте `.env.example` в `.env` и укажите `NUXT_PUBLIC_API_BASE` — базовый адрес API. По умолчанию используется `/api` на том же origin, что и сайт. Общий клиент запросов доступен через `useApi()`.
 
 ```ts

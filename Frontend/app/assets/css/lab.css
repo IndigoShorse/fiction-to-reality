@@ -73,6 +73,8 @@
   .auth-modal .auth-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
   .auth-modal .auth-actions button { font-family: var(--sans); font-size: 13px; padding: 8px 14px; border: 1px solid var(--ink-line); border-radius: 3px; cursor: pointer; background: var(--parchment); color: var(--ink); }
   .auth-modal .auth-actions button.primary { background: var(--accent); color: var(--parchment); border-color: var(--accent); }
+  .auth-modal .auth-error { margin-top: 12px; color: var(--accent); }
+  .auth-modal button:disabled { opacity: 0.6; cursor: wait; }
   
   .suggest-box { display: none; padding: 12px 14px; background: var(--parchment-dark); border-left: 3px solid var(--accent); font-family: var(--sans); font-size: 13px; }
   .suggest-box.open { display: block; }

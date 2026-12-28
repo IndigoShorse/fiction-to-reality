@@ -1,12 +1,12 @@
 <script setup lang="ts">
-const { auth, authOpen, restoreAuth, login, logout } = useLabAuth()
+const { auth, authOpen, pending, error, restoreAuth, login, logout } = useLabAuth()
 onMounted(restoreAuth)
 </script>
 
 <template>
   <div>
-    <LabHeader :auth="auth" @auth="authOpen = true" />
+    <LabHeader :auth="auth" @auth="error = ''; authOpen = true" />
     <slot />
-    <LabAuthModal v-if="authOpen" :auth="auth" @close="authOpen = false" @login="login" @logout="logout" />
+    <LabAuthModal v-if="authOpen" :auth="auth" :pending="pending" :error="error" @close="authOpen = false" @login="login" @logout="logout" />
   </div>
 </template>

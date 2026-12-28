@@ -12,5 +12,8 @@ export default defineNuxtConfig({
     },
   },
   app: { baseURL: env.BASE_URL || '/' },
-  nitro: { prerender: { routes: ['/', '/lab/', '/lib/', '/lib/dvoe-menya/'] } }
+  nitro: {
+    devProxy: { '/api': { target: 'http://127.0.0.1:8000', changeOrigin: false } },
+    prerender: { routes: ['/', '/lab/', '/lib/', '/lib/dvoe-menya/'] },
+  },
 })

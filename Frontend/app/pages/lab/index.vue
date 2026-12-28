@@ -10,7 +10,7 @@ const activeTab = ref('left')
 const highlighted = ref<string[]>([])
 const reference = ref<string | null>(null)
 const suggestion = ref<SuggestionTarget | null>(null)
-const { auth, authOpen, setAuth } = useLabAuth()
+const { auth, authOpen } = useLabAuth()
 const lab = useLab()
 const selectedEntry = computed(() => reference.value ? lab.entries[reference.value] : undefined)
 
@@ -33,6 +33,6 @@ function openLogin() { suggestion.value = null; authOpen.value = true }
       <LabReferenceList title="Справочник физика" :entries="lab.phys" :highlighted="highlighted" :active="activeTab === 'right'" @open="openReference" />
     </div>
     <LabReferenceModal v-if="reference && selectedEntry" :reference="reference" :entry="selectedEntry" @close="reference = null" @suggest="openSuggestion" />
-    <LabSuggestModal v-if="suggestion" :target="suggestion" :auth="auth" @close="suggestion = null" @login="openLogin" @guest="setAuth({ email: '', name: 'гость', guest: true })" />
+    <LabSuggestModal v-if="suggestion" :target="suggestion" :auth="auth" @close="suggestion = null" @login="openLogin" />
   </div>
 </template>

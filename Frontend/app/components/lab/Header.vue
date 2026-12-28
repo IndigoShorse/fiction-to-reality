@@ -13,7 +13,7 @@ const base = useRuntimeConfig().app.baseURL
         <span class="page-header-version">v7.6 · Blueprint</span>
         <a :href="base" class="nav-link">← Hub</a>
         <a :href="`${base}lib/`" class="nav-link">Library</a>
-        <span class="auth-status">{{ auth ? `вошли как ${auth.name}` : '' }}</span>
+        <span class="auth-status">{{ auth ? `вошли как ${auth.username}` : '' }}</span>
         <button class="auth-btn" :class="{ logged: auth }" @click="$emit('auth')">{{ auth ? 'Профиль' : 'Войти' }}</button>
       </div>
       <p class="page-header-lead">Инженерная спецификация магии как технологии. Мы не «объясняем» Гарри Поттера — мы достраиваем фантастический мир до строгости, достаточной, чтобы выявить гапы и сформулировать ТЗ для исследователей. Центр — тезисы концепта; края — два справочника: магиоведа (что это) и физика (почему так).</p>
