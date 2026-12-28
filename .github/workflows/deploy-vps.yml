@@ -1,20 +1,25 @@
-name: Deploy API to VPS
+name: Deploy frontend and API to VPS
 
 on:
   push:
     branches: [main]
     paths:
       - "Backend/**"
+      - "Frontend/**"
       - "compose.yaml"
-      - ".github/workflows/deploy-api.yml"
+      - "Caddyfile"
+      - "Caddy.Dockerfile"
+      - ".dockerignore"
+      - ".github/workflows/deploy-vps.yml"
+      - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: api-production
-  cancel-in-progress: true
+  group: vps-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -31,7 +36,7 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
-      - name: Update and restart the API
+      - name: Deploy frontend and API
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}

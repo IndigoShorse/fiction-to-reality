@@ -1,4 +1,4 @@
-# Развёртывание API на VPS
+# Развёртывание фронтенда и API на VPS
 
 ## Первый запуск
 
@@ -79,7 +79,9 @@ chmod 700 /opt/fiction-to-reality/deploy.sh
 | `DEPLOY_SSH_PRIVATE_KEY` | Приватный ключ, которым Actions войдёт на VPS |
 | `DEPLOY_KNOWN_HOSTS` | Результат `ssh-keyscan -H -p 2222 176.12.66.29`, проверенный по fingerprint VPS |
 
-После этого push в `main`, затрагивающий `Backend/` или `compose.yaml`, выполнит деплой. Workflow не выводит секреты в логи.
+Единый workflow `.github/workflows/deploy-vps.yml` запускается вручную или при push в `main`, затрагивающем `Backend/`, `Frontend/`, Compose, Caddy или сам workflow. Он вызывает указанный выше скрипт на сервере; `docker compose up -d --build` пересобирает API и образ Caddy с фронтендом. Для уже установленного сервера проверьте, что `/opt/fiction-to-reality/deploy.sh` содержит эту команду и имеет права на выполнение. Workflow не выводит секреты в логи.
+
+Отдельного workflow для GitHub Pages больше нет. Если в настройках репозитория Pages настроен на публикацию из ветки, отключите этот источник отдельно.
 
 > API намеренно не открыто извне: Compose привязывает порт `8000` к `127.0.0.1`. Caddy принимает HTTP на порту `80` и проксирует его к API внутри Docker-сети.
 
