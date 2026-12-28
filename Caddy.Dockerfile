@@ -7,11 +7,10 @@ RUN npm ci
 
 WORKDIR /app
 COPY Frontend ./Frontend
-COPY Static ./Static
 WORKDIR /app/Frontend
-RUN npm run build
+RUN npm run generate
 
 FROM caddy:2-alpine
 
 COPY Caddyfile /etc/caddy/Caddyfile
-COPY --from=frontend-builder /app/Frontend/dist /srv
+COPY --from=frontend-builder /app/Frontend/.output/public /srv

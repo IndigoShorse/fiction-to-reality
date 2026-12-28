@@ -1,16 +1,25 @@
 {
-  "name": "gap-research-lab-frontend",
-  "private": true,
-  "version": "1.0.0",
+  "name": "Frontend",
   "type": "module",
+  "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check"
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "typecheck": "nuxt typecheck",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@pinia/nuxt": "^1.0.4",
+    "nuxt": "^4.7.1",
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
-    "astro": "^5.16.0",
-    "typescript": "^5.7.0"
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.5"
   }
 }

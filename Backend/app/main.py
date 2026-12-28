@@ -1,22 +1,14 @@
-from contextlib import asynccontextmanager
-
 from fastapi import FastAPI
 from sqlalchemy import text
 
 from app.core.config import get_settings
-from app.db.session import Base, engine
-
-
-@asynccontextmanager
-async def lifespan(_: FastAPI):
-    # Пока моделей нет, create_all ничего не создаёт. Когда появятся данные,
-    # заменим это на миграции Alembic.
-    Base.metadata.create_all(bind=engine)
-    yield
+from app.db.session import engine
+from app.api.v1.auth import router as auth_router
 
 
 settings = get_settings()
-app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
+app = FastAPI(title=settings.app_name, version="0.1.0")
+app.include_router(auth_router)
 
 
 @app.get("/health", tags=["service"])
