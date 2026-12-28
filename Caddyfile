@@ -9,7 +9,7 @@
         reverse_proxy api:8000
     }
 
-    # Собранный Astro frontend.
+    # Собранный Nuxt frontend.
     handle {
         root * /srv
         try_files {path} {path}/ /index.html
